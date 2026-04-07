@@ -160,34 +160,3 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
 
 
-// ============================================================
-// EmailJS Contact Form Submission
-// ============================================================
-const contactForm = document.getElementById('contact-form');
-const formStatus  = document.getElementById('form-status');
-
-if (contactForm) {
-  contactForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    const submitBtn = contactForm.querySelector('[data-form-btn]');
-    submitBtn.setAttribute('disabled', '');
-    submitBtn.querySelector('span').textContent = 'Sending...';
-
-    emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', contactForm)
-      .then(function () {
-        formStatus.style.display  = 'block';
-        formStatus.style.color    = 'hsl(45, 100%, 72%)';
-        formStatus.textContent    = 'Message sent! I\'ll get back to you soon.';
-        contactForm.reset();
-        submitBtn.setAttribute('disabled', '');
-        submitBtn.querySelector('span').textContent = 'Send Message';
-      }, function () {
-        formStatus.style.display  = 'block';
-        formStatus.style.color    = 'hsl(0, 43%, 51%)';
-        formStatus.textContent    = 'Failed to send. Please email me directly: info@digizier.com';
-        submitBtn.removeAttribute('disabled');
-        submitBtn.querySelector('span').textContent = 'Send Message';
-      });
-  });
-}

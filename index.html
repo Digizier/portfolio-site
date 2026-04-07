@@ -31,15 +31,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!--
-    - EmailJS SDK
-  -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script type="text/javascript">
-    (function () {
-      emailjs.init({ publicKey: "YOUR_EMAILJS_PUBLIC_KEY" });
-    })();
-  </script>
 </head>
 
 <body>
@@ -1000,7 +991,7 @@
 
           <h3 class="h3 form-title">Contact Form</h3>
 
-          <form action="#" class="form" data-form id="contact-form">
+          <form action="mailto:info@digizier.com" method="POST" enctype="text/plain" class="form" data-form>
 
             <div class="input-wrapper">
               <input type="text" name="from_name" class="form-input" placeholder="Full name" required data-form-input>
@@ -1016,8 +1007,6 @@
             </button>
 
           </form>
-
-          <p class="form-status" id="form-status" style="display:none;"></p>
 
         </section>
 
