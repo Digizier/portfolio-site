@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadir Habib — CV / Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #ffc107;
+      --dark: #1a1a1a;
+      --mid: #444;
+      --light: #666;
+      --border: #e0e0e0;
+      --bg-light: #f9f9f9;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ===== SCREEN STYLES ===== */
+    .cv-wrapper {
+      max-width: 860px;
+      margin: 40px auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+
+    /* HEADER */
+    .cv-header {
+      background: var(--dark);
+      color: #fff;
+      padding: 36px 40px 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .cv-header-text h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .cv-header-text .title-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .cv-header-text .brand {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* CONTACT BAR */
+    .cv-contact-bar {
+      background: var(--gold);
+      padding: 12px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cv-contact-bar a,
+    .cv-contact-bar span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cv-contact-bar a:hover { text-decoration: underline; }
+
+    /* BODY */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+
+    /* SIDEBAR */
+    .cv-sidebar {
+      background: var(--bg-light);
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    /* MAIN CONTENT */
+    .cv-main {
+      padding: 28px 32px;
+    }
+
+    /* SECTION */
+    .cv-section {
+      margin-bottom: 24px;
+    }
+
+    .cv-section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 5px;
+      margin-bottom: 14px;
+    }
+
+    /* SUMMARY */
+    .summary-text {
+      font-size: 12.5px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* EXPERIENCE / EDUCATION ITEMS */
+    .timeline-item {
+      margin-bottom: 18px;
+      padding-left: 14px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-item h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .timeline-item .period {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .timeline-item p {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    /* SKILLS */
+    .skill-item {
+      margin-bottom: 12px;
+    }
+
+    .skill-item:last-child { margin-bottom: 0; }
+
+    .skill-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .skill-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    /* SERVICES */
+    .service-tag {
+      display: inline-block;
+      background: var(--dark);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin: 3px 3px 3px 0;
+    }
+
+    /* LINKS */
+    .link-item {
+      display: block;
+      font-size: 11.5px;
+      color: var(--mid);
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .link-item a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .link-item a:hover { color: var(--gold); }
+
+    /* STATS */
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: var(--dark);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-box .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-box .stat-label {
+      font-size: 10px;
+      color: #ccc;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* PRINT BUTTON */
+    .print-bar {
+      text-align: center;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .print-btn {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 10px 28px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .print-btn:hover { background: #e6ac00; }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      body { font-size: 12px; }
+      .print-bar { display: none; }
+      .cv-wrapper {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .cv-body { grid-template-columns: 220px 1fr; }
+      .cv-header { padding: 24px 28px 20px; }
+      .cv-main { padding: 20px 24px; }
+      .cv-sidebar { padding: 20px 18px; }
+      a { color: inherit !important; }
+      .section-title { color: #c79700 !important; border-color: #c79700 !important; }
+      .skill-fill { background: #c79700 !important; }
+      .service-tag { background: #333 !important; }
+      .stat-box { background: #333 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">&#8595; Save as PDF (Chrome: Print → Save as PDF)</button>
+  </div>
+
+  <div class="cv-wrapper">
+
+    <!-- HEADER -->
+    <header class="cv-header">
+      <div class="cv-header-text">
+        <h1>Nadir Habib</h1>
+        <div class="title-tag">Performance Marketer &amp; AI Agent Developer</div>
+        <div class="brand">Founder @ Digizier — All In One Open Marketing Platform</div>
+      </div>
+    </header>
+
+    <!-- CONTACT BAR -->
+    <div class="cv-contact-bar">
+      <a href="mailto:info@digizier.com">✉ info@digizier.com</a>
+      <a href="tel:+923222685868">📞 +92 322 268 5868</a>
+      <span>📍 Karachi, Pakistan</span>
+      <a href="https://digizier.com" target="_blank">🌐 digizier.com</a>
+      <a href="https://www.linkedin.com/in/habib-nadir/" target="_blank">LinkedIn</a>
+      <a href="https://www.youtube.com/@Digizier" target="_blank">YouTube</a>
+    </div>
+
+    <div class="cv-body">
+
+      <!-- SIDEBAR -->
+      <aside class="cv-sidebar">
+
+        <!-- SKILLS -->
+        <div class="cv-section">
+          <div class="section-title">Skills</div>
+
+          <div class="skill-item">
+            <div class="skill-name"><span>Meta Ads</span><span>95%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>Social Media Marketing</span><span>92%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>GA4 &amp; GTM</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>Google Ads</span><span>88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>SEO &amp; Technical SEO</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>AI Agent Development</span><span>82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>AI Voice Agents</span><span>78%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name"><span>Web Development</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="cv-section">
+          <div class="section-title">Services</div>
+          <span class="service-tag">Meta Ads</span>
+          <span class="service-tag">Google Ads</span>
+          <span class="service-tag">SEO</span>
+          <span class="service-tag">AI Agents</span>
+          <span class="service-tag">AI Voice Bots</span>
+          <span class="service-tag">Marketing Automation</span>
+          <span class="service-tag">Web Development</span>
+          <span class="service-tag">Google Analytics 4</span>
+          <span class="service-tag">Google Tag Manager</span>
+          <span class="service-tag">Social Media Management</span>
+        </div>
+
+        <!-- FREELANCE PROFILES -->
+        <div class="cv-section">
+          <div class="section-title">Freelance</div>
+          <div class="link-item"><strong>Fiverr:</strong> <a href="https://www.fiverr.com/s/38rwkwL" target="_blank">fiverr.com/s/38rwkwL</a></div>
+          <div class="link-item"><strong>Upwork:</strong> <a href="https://www.upwork.com/freelancers/~01b5235bf28b7d4ee0" target="_blank">upwork.com/freelancers/~01b5235</a></div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="cv-section">
+          <div class="section-title">Education</div>
+          <div class="timeline-item">
+            <h4>Bachelor's Degree</h4>
+            <div class="period">2021 — Present</div>
+            <p>University of Karachi</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Intermediate</h4>
+            <div class="period">2019 — 2021</div>
+            <p>Government College, Karachi</p>
+          </div>
+          <div class="timeline-item">
+            <h4>Matriculation</h4>
+            <div class="period">2017 — 2019</div>
+            <p>Karachi</p>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="cv-main">
+
+        <!-- STATS -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">9+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="cv-section">
+          <div class="section-title">Professional Summary</div>
+          <p class="summary-text">
+            Performance marketer and AI agent developer with 4+ years of experience helping businesses grow through data-driven advertising, intelligent automation, and conversion-focused web solutions. Founder of <strong>Digizier</strong> — an all-in-one open marketing platform based in Karachi, Pakistan. I specialize in Meta Ads, Google Ads, SEO, AI voice agents, and marketing automation workflows that generate measurable, scalable results for e-commerce, SaaS, and service businesses.
+          </p>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="cv-section">
+          <div class="section-title">Experience</div>
+
+          <div class="timeline-item">
+            <h4>Founder &amp; Lead Marketer — Digizier</h4>
+            <div class="period">2021 — Present · Karachi, Pakistan</div>
+            <p>Founded and operate Digizier, delivering performance marketing campaigns, AI automation solutions, and web development for 9+ clients. Manage Meta Ads, Google Ads, SEO strategy, AI agent builds, and full-funnel marketing systems across multiple industries.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h4>Freelance Performance Marketer — Fiverr &amp; Upwork</h4>
+            <div class="period">2020 — Present · Remote</div>
+            <p>Managed Meta Ads and Google Ads campaigns for international clients. Consistently delivered measurable ROAS improvements through audience targeting, creative testing, and conversion rate optimization. Rated highly across both platforms.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h4>Digital Marketing Practitioner (Self-directed)</h4>
+            <div class="period">2019 — 2021</div>
+            <p>Built deep expertise through hands-on learning in SEO, social media marketing, paid advertising, and analytics. Completed Google and Meta platform certifications and began building client projects independently.</p>
+          </div>
+        </div>
+
+        <!-- KEY PROJECTS -->
+        <div class="cv-section">
+          <div class="section-title">Key Projects</div>
+
+          <div class="timeline-item">
+            <h4>E-commerce Meta Ads — 5x ROAS</h4>
+            <div class="period">Paid Advertising</div>
+            <p>Scaled Meta Ads campaigns for an e-commerce client from 1.8x to 5.2x ROAS in 30 days through audience restructuring, creative testing, and dynamic product ads.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h4>AI Voice Agent — Real Estate Business</h4>
+            <div class="period">AI &amp; Automation</div>
+            <p>Built and deployed an AI voice agent that handles 80% of inbound inquiries, qualifies leads, answers FAQs, and books appointments autonomously without human intervention.</p>
+          </div>
+
+          <div class="timeline-item">
+            <h4>SEO &amp; GA4 Implementation</h4>
+            <div class="period">Web Development / Analytics</div>
+            <p>Complete GA4 setup, GTM configuration, and technical SEO audit for a service business. Achieved page 1 rankings for primary keywords within 3 months.</p>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <div class="print-bar">
+    <p style="font-size:12px; color:#666; margin-top:8px;">Open in Chrome → click the button above → "Save as PDF" → save to <code>assets/cv/nadir-habib-resume.pdf</code></p>
+  </div>
+
+</body>
+</html>
